@@ -39,3 +39,5 @@ scale_color_manual(name=NULL, values=c('Line One'='grey80', 'Line Two'='red', 'G
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
 
 [Here is the gold and silver data](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/gold_silver_annual.csv)
+
+[Here is a link to an example plotly scatter plot](plotly_scatter_animation.html)
