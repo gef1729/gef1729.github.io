@@ -115,6 +115,15 @@ fig1 <- plot_ly(
 
 </details>
 
+
+## Visualization 5
+[![Static Tree Map with Link to Tableau](Immigration_to_Colorado_Tree_Map.png)](https://public.tableau.com/app/profile/guy.francis/viz/ImmigrationtoColorado2024WithUSCensusRegionsandDivisions/Sheet1)
+
+**About this visualization:** The image above is a static PNG which links to an interactive treemap that I created using the public (free) version of Tableau. The treemap shows immigration into Colorado from other US States for the year 2024, grouping states by US Census region and division. As you can see, most immigration came from the South and West of the US, with the South being the Census regions with the largest number of immigrants into Colorado. The interactive treemap allows you to hover over each state to see the region, division and the numerical estimate of immigration from that state. You can also click and select multiple states: for example, if you click and select CA and TX (using CTRL-click) you can see that immigration from these two states totaled 47,291 in the year 2024.
+
+**Data source:** This visualization is based on the 2024 US Census Bureau American Community Survey
+
+**Software:** This visualization was created using Tableau.
 ---
 
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
