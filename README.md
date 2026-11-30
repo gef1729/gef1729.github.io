@@ -124,6 +124,7 @@ fig1 <- plot_ly(
 **Data source:** This visualization is based on the 2024 US Census Bureau American Community Survey
 
 **Software:** This visualization was created using Tableau.
+
 ---
 
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
