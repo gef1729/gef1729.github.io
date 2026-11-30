@@ -58,5 +58,62 @@ plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='
 
 ## Visualization 4
 [![Static Image of Net Migration - Click to View Animation](Plotly_Net_Migration_Static.png)](Net_Migration_Web_Page.html)
+
+**About this visualization:** The image above is a static PNG of a `plotly` animation created in R. Click on the image to see the animation in a separate webpage. The animation shows the net migration into and out of states for the years 2005-2024. Positive values, represented by brighter/yellow colors, indicate migration into the state. Negative values, shown as darker/bluer colors, indicate migration out of the state. Some consistent patterns emerge: Texas has had large numbers of net migration into the state for every year in the time period. In contrast, California has had consistently negative migration flows. Some states, such as Colorado, have had periods of net immigration followed by net emigration.
+
+**Data source:** The data for these visualization were taken from the American Community Survey 2005-2024.
+
+**Software:** This visualization was created using `plotly`, an RStudio package.
+
+**Code:** The code is provided below - click to expand.
+<details>
+<summary>Click here to see the R code</summary>
+  ```
+# Load required libraries
+library(plotly)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Load the migration data set
+migration_data <- read.csv('~/shared/State_Migration_Master_With_Regions.csv')
+
+all_states_in <- migration_data %>% group_by(year, to_state, to_state_population, to_state_code) %>% summarize(total_in=sum(estimate, na.rm=TRUE))
+all_states_out <- migration_data %>% group_by(year, from_state, from_state_population, from_state_code) %>% summarize(total_out=sum(estimate, na.rm=TRUE))
+all_states_mig <- inner_join(all_states_in, all_states_out, by = join_by('to_state'=='from_state', 'year'=='year'))
+
+all_states_mig <- all_states_mig %>% select(c(year, to_state, to_state_population, to_state_code, total_in, total_out))
+all_states_mig <- all_states_mig %>% rename(state=to_state, state_population = to_state_population, state_code=to_state_code)
+
+all_states_mig <- all_states_mig %>% filter(year!=2020)
+all_states_mig <- all_states_mig %>% mutate(net=total_in-total_out)
+
+fig1 <- plot_ly(
+  data = all_states_mig,
+  type = "choropleth",
+  locationmode = "USA-states",   # Uses built-in US state boundaries
+  locations = ~state_code,            # Must be 2-letter abbreviations
+  z = ~net,                     # Numeric variable for color shading
+  frame = ~year,                 # Variable driving the animation slider
+  text = ~paste(state, "<br>Net inflow:", net),
+  hoverinfo = "text",
+  # colorscale = "Blues",
+  zmin = -10000,                    # Lock color scale min across frames
+  zmax = 20000,                     # Lock color scale max across frames
+  colorbar = list(title = "Number of People")
+  ) %>%
+  layout(
+    title = "Net Migration For All US States",
+    geo = list(
+      scope = "usa",             # Focuses map on the US (includes AK & HI)
+      projection = list(type = "albers usa"),
+      showlakes = TRUE,
+      lakecolor = toRGB("white")
+    )
+  )
+
+  ```
+</details>
+---
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
 
