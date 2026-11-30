@@ -1,4 +1,4 @@
-<style></style>
+<style>
 img {
   display: block;
   margin-left: auto;
