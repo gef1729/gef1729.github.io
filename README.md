@@ -1,7 +1,6 @@
 # DAT 2002 Portfolio Page
-## Guy Francis
 
-### Visualization 1
+## Visualization 1
 ![Scatterplot showing wind speed versus air pressure for two Colorado locations](/Wind_Speed_vs_Pressure.png "Scatterplot of wind speed versus air pressure for two Colorado locations")
 
 **About this visualization:** This visualization shows the relationship between wind speed and air pressure at two Colorado locations. The visualization is a standard scatter plot using distinct glyphs to show data for the different locations. 
@@ -12,7 +11,7 @@ At both locations, there appears to be a negative correlation: as one of these v
 
 **Data:** The data for this visualization were taken from [meteostat.net](https://meteostat.net).
 
-### Visualization 2
+## Visualization 2
 ![Visualization 2](/US_World_Gini.png)
 
 **About this visualization:** This visualization shows the trend in the Gini coefficient for the United States and all countries since 1963. The Gini coefficient is a measure of economic inequality, with 0% representing total equality and 100% representing total inequality (one person has all the wealth). 
