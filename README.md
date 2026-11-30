@@ -56,5 +56,7 @@ wifi <- wifi %>% mutate(datetime = ymd_hms(datetime))
 plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='darkred')
 ```
 
+## Visualization 4
+[![Static Image of Net Migration - Click to View Animation](Plotly_Net_Migration_Static.png)](Net_Migration_Web_Page.html)
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
 
