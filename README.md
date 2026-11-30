@@ -115,7 +115,6 @@ fig1 <- plot_ly(
 
 </details>
 
-
 ## Visualization 5
 [![Static Tree Map with Link to Tableau](Immigration_to_Colorado_Tree_Map.png)](https://public.tableau.com/app/profile/guy.francis/viz/ImmigrationtoColorado2024WithUSCensusRegionsandDivisions/Sheet1)
 
