@@ -1,11 +1,3 @@
-<style>
-img {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-</style>
-
 # DAT 2002 Portfolio Page
 
 ## Visualization 1
