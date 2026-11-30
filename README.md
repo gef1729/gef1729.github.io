@@ -1,9 +1,9 @@
 # DAT 2002 Portfolio Page
 
 ## Visualization 1
-<p align="center">
+<div align="center">
 ![Scatterplot showing wind speed versus air pressure for two Colorado locations](/Wind_Speed_vs_Pressure.png "Scatterplot of wind speed versus air pressure for two Colorado locations")
-</p>
+</div>
 **About this visualization:** This visualization shows the relationship between wind speed and air pressure at two Colorado locations. The visualization is a standard scatter plot using distinct glyphs to show data for the different locations. 
 
 At both locations, there appears to be a negative correlation: as one of these variables increases the other decreases. The relationship appears slightly stronger for Alamosa compared to Denver. This graphic is illustrating a standard meteorological result that higher windspeeds are associated with low-pressure systems.
