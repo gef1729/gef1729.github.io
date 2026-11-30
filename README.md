@@ -1,8 +1,9 @@
 # DAT 2002 Portfolio Page
 
 ## Visualization 1
+<p align="center">
 ![Scatterplot showing wind speed versus air pressure for two Colorado locations](/Wind_Speed_vs_Pressure.png "Scatterplot of wind speed versus air pressure for two Colorado locations")
-
+</p>
 **About this visualization:** This visualization shows the relationship between wind speed and air pressure at two Colorado locations. The visualization is a standard scatter plot using distinct glyphs to show data for the different locations. 
 
 At both locations, there appears to be a negative correlation: as one of these variables increases the other decreases. The relationship appears slightly stronger for Alamosa compared to Denver. This graphic is illustrating a standard meteorological result that higher windspeeds are associated with low-pressure systems.
@@ -35,8 +36,26 @@ theme(plot.title=element_text(hjust=0.5, family='Tahoma', face='bold'),     lege
 geom_smooth(aes(color='Global Trend Line')) +
 scale_color_manual(name=NULL, values=c('Line One'='grey80', 'Line Two'='red', 'Global Trend Line'='blue'), labels=c('Global trend line', 'Individual countries', 'United States'))
 ```
+## Visualization 3
+![Visualization 3](Wifi_Signal_Strength_Viz.png)
+
+**About this visualization:** This visualization shows the Wifi signal strength according to the Raspberry Pi on my home network. I created a simple shell script to record the signal strength every minute. The recorded signal strength is a whole percentage from 0-100. The data appear to have a lot of noise, with and average around 85-90, but with occasional spikes up to 100, which may or may not be artifacts of the software rather that meaningful data points. To smooth out these spikes, I used the `geom_smooth()` function which creates a smoothed curve (red line). I also changed the background color to light blue.
+
+**Software:** This graphic was created in RStudio.
+
+**Code:** The R code to create this visualization is shown below.
+```
+# Read in and create graph of wifi signal data
+library(dplyr)
+library(ggplot2)
+library(lubridate)
+
+wifi <- read.csv("~/Random_Projects/wifi.csv", header=FALSE)
+wifi <- wifi %>% rename(datetime = V1, signal = V2)
+wifi <- wifi %>% mutate(datetime = ymd_hms(datetime))
+
+plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='darkred')
+```
+
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
 
-[Here is the gold and silver data](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/gold_silver_annual.csv)
-
-[Here is a link to an example plotly scatter plot](plotly_scatter_animation.html)
