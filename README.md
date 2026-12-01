@@ -136,3 +136,5 @@ Here is a link to the example I just created.
 
 [Click here](example.html)
 
+[![Static Image Click to View Animation](example.png)](example.html)
+
