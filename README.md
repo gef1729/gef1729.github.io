@@ -25,6 +25,7 @@ The trend shows that US inequality increased from around 35% in 1980 to over 40%
 **Data Source:** The data for this visualization were taken from [World Bank Open Data](https://data.worldbank.org/indicator/SI.POV.GINI).
 
 **Code:** The R code to create this visualization is shown below.
+
 ```
 ggplot(long_gini, aes(x = Year_Numerical, y = Gini_Coeff))  +
 geom_point(aes(Year_Numerical, Gini_Coeff, color="Line One")) +
@@ -35,6 +36,7 @@ theme(plot.title=element_text(hjust=0.5, family='Tahoma', face='bold'),     lege
 geom_smooth(aes(color='Global Trend Line')) +
 scale_color_manual(name=NULL, values=c('Line One'='grey80', 'Line Two'='red', 'Global Trend Line'='blue'), labels=c('Global trend line', 'Individual countries', 'United States'))
 ```
+
 ## Visualization 3
 ![Visualization 3](Wifi_Signal_Strength_Viz.png)
 
@@ -43,6 +45,7 @@ scale_color_manual(name=NULL, values=c('Line One'='grey80', 'Line Two'='red', 'G
 **Software:** This graphic was created in RStudio.
 
 **Code:** The R code to create this visualization is shown below.
+
 ```
 # Read in and create graph of wifi signal data
 library(dplyr)
@@ -69,50 +72,50 @@ plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='
 <details>
   <summary>Click here to see the R code</summary>
 
-```
-# Load required libraries
-library(plotly)
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-
-# Load the migration data set
-migration_data <- read.csv('~/shared/State_Migration_Master_With_Regions.csv')
-
-all_states_in <- migration_data %>% group_by(year, to_state, to_state_population, to_state_code) %>% summarize(total_in=sum(estimate, na.rm=TRUE))
-all_states_out <- migration_data %>% group_by(year, from_state, from_state_population, from_state_code) %>% summarize(total_out=sum(estimate, na.rm=TRUE))
-all_states_mig <- inner_join(all_states_in, all_states_out, by = join_by('to_state'=='from_state', 'year'=='year'))
-
-all_states_mig <- all_states_mig %>% select(c(year, to_state, to_state_population, to_state_code, total_in, total_out))
-all_states_mig <- all_states_mig %>% rename(state=to_state, state_population = to_state_population, state_code=to_state_code)
-
-all_states_mig <- all_states_mig %>% filter(year!=2020)
-all_states_mig <- all_states_mig %>% mutate(net=total_in-total_out)
-
-fig1 <- plot_ly(
-  data = all_states_mig,
-  type = "choropleth",
-  locationmode = "USA-states",   # Uses built-in US state boundaries
-  locations = ~state_code,            # Must be 2-letter abbreviations
-  z = ~net,                     # Numeric variable for color shading
-  frame = ~year,                 # Variable driving the animation slider
-  text = ~paste(state, "<br>Net inflow:", net),
-  hoverinfo = "text",
-  # colorscale = "Blues",
-  zmin = -10000,                    # Lock color scale min across frames
-  zmax = 20000,                     # Lock color scale max across frames
-  colorbar = list(title = "Number of People")
-  ) %>%
-  layout(
-    title = "Net Migration For All US States",
-    geo = list(
-      scope = "usa",             # Focuses map on the US (includes AK & HI)
-      projection = list(type = "albers usa"),
-      showlakes = TRUE,
-      lakecolor = toRGB("white")
+  ```r
+  # Load required libraries
+  library(plotly)
+  library(dplyr)
+  library(tidyr)
+  library(ggplot2)
+  
+  # Load the migration data set
+  migration_data <- read.csv('~/shared/State_Migration_Master_With_Regions.csv')
+  
+  all_states_in <- migration_data %>% group_by(year, to_state, to_state_population, to_state_code) %>% summarize(total_in=sum(estimate, na.rm=TRUE))
+  all_states_out <- migration_data %>% group_by(year, from_state, from_state_population, from_state_code) %>% summarize(total_out=sum(estimate, na.rm=TRUE))
+  all_states_mig <- inner_join(all_states_in, all_states_out, by = join_by('to_state'=='from_state', 'year'=='year'))
+  
+  all_states_mig <- all_states_mig %>% select(c(year, to_state, to_state_population, to_state_code, total_in, total_out))
+  all_states_mig <- all_states_mig %>% rename(state=to_state, state_population = to_state_population, state_code=to_state_code)
+  
+  all_states_mig <- all_states_mig %>% filter(year!=2020)
+  all_states_mig <- all_states_mig %>% mutate(net=total_in-total_out)
+  
+  fig1 <- plot_ly(
+    data = all_states_mig,
+    type = "choropleth",
+    locationmode = "USA-states",   # Uses built-in US state boundaries
+    locations = ~state_code,            # Must be 2-letter abbreviations
+    z = ~net,                     # Numeric variable for color shading
+    frame = ~year,                 # Variable driving the animation slider
+    text = ~paste(state, "<br>Net inflow:", net),
+    hoverinfo = "text",
+    # colorscale = "Blues",
+    zmin = -10000,                    # Lock color scale min across frames
+    zmax = 20000,                     # Lock color scale max across frames
+    colorbar = list(title = "Number of People")
+    ) %>%
+    layout(
+      title = "Net Migration For All US States",
+      geo = list(
+        scope = "usa",             # Focuses map on the US (includes AK & HI)
+        projection = list(type = "albers usa"),
+        showlakes = TRUE,
+        lakecolor = toRGB("white")
+      )
     )
-  )
-```
+  ```
 
 </details>
 
