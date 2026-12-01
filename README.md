@@ -110,7 +110,8 @@ fig1 <- plot_ly(
       showlakes = TRUE,
       lakecolor = toRGB("white")
     )
-  ) ```
+  )
+```
 
 </details>
 
