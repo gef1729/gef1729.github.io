@@ -69,7 +69,7 @@ plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='
 <details>
   <summary>Click here to see the R code</summary>
 
-  ```
+```
 # Load required libraries
 library(plotly)
 library(dplyr)
@@ -112,8 +112,7 @@ fig1 <- plot_ly(
       lakecolor = toRGB("white")
     )
   )
-
-  ```
+```
 </details>
 
 ## Visualization 5
