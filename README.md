@@ -129,7 +129,7 @@ fig1 <- plot_ly(
 **Software:** This visualization was created using [Tableau](https://public.tableau.com/app/discover).
 
 ## Visualization 6
-[![Static Sankey Diagram - Click for Interactive Version](sankey_migration.png)](sankey_migration.html)
+[![Static Sankey Diagram - Click for Interactive Version](Sankey_Migration.png)](Sankey_Migration.html)
 
 **About this visualization:** The image above is a static PNG of a Sankey Diagram. Click on the image to view the interactive Sankey diagram. The diagram shows the total migration flows between US Census regions for the years 2005-2024. The most interesting feature of this diagram is the net positive flow to the South region from other US Census regions. All other regions saw more people migrating to the South than from the South. As a result the South's share of the total US population has increased, while other regions such as the Northeast have declined.
 
