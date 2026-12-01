@@ -132,9 +132,3 @@ fig1 <- plot_ly(
 
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
 
-Here is a link to the example I just created.
-
-[Click here](example.html)
-
-[![Static Image Click to View Animation](example.png)](example.html)
-
