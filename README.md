@@ -128,6 +128,58 @@ fig1 <- plot_ly(
 
 **Software:** This visualization was created using [Tableau](https://public.tableau.com/app/discover).
 
+## Visualization 6
+[![Static Sankey Diagram - Click for Interactive Version](sankey_migration.png)](sankey_migration.html)
+
+**About this visualization:** The image above is a static PNG of a Sankey Diagram. Click on the image to view the interactive Sankey diagram. The diagram shows the total migration flows between US Census regions for the years 2005-2024. The most interesting feature of this diagram is the net positive flow to the South region from other US Census regions. All other regions saw more people migrating to the South than from the South. As a result the South's share of the total US population has increased, while other regions such as the Northeast have declined.
+
+Sankey diagrams are a useful tool for visualization migration data as the can be used to represent flows between groups.
+
+**Data source:** This visualization is based on the 2024 US Census Bureau American Community Survey.
+
+**Software:** This visualization was created using the NetworkD3 package in R.
+
+**Code:**
+<details markdown="1">
+<summary>Click here for the R code</summary>
+
+```
+# Migration Sankey Diagram - Create a Sankey Diagram to show flows between US Census Regions
+
+# Load required libraries
+library(plotly)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(networkD3)
+
+# Load the migration data set
+mig_data <- read.csv('~/shared/State_Migration_Master_With_Regions.csv')
+
+# Create a summary of migration between regions for the year 2024
+mig_region <- mig_data %>% group_by(from_state_region, to_state_region) %>% summarize(total=sum(estimate,na.rm=TRUE))
+mig_region <- mig_region %>% mutate(to_state_region=paste("to", to_state_region))
+
+# Let's eliminate the loops so flows are from left to right
+# To do this, we need to have separate from and to nodes
+from_nodes <- mig_region %>% pull(from_state_region) %>% unique() %>% sort()
+to_nodes <- paste("to", from_nodes)
+nodes = c(from_nodes, to_nodes)
+
+region_id <- data.frame(id = c(0, 1, 2, 3, 4, 5, 6, 7), name=c(from_nodes, to_nodes))
+nodes <- data.frame(nodes)
+
+mig_region <- merge(mig_region, region_id, by.x='from_state_region', by.y='name')
+mig_region <- mig_region %>% rename(from_id=id)
+mig_region <- merge(mig_region, region_id, by.x='to_state_region', by.y='name')
+mig_region <- mig_region %>% rename(to_id=id)
+
+links <- mig_region %>% select(c(from_id, to_id, total))
+
+# First example
+sankey1 <- sankeyNetwork(Links = links, Nodes = nodes, Source = "from_id", Target = "to_id", Value = "total", NodeID = "nodes", fontSize = 14, nodeWidth = 30)
+```
+
 ---
 
 Click the following link to view the [raw markdown for this page](https://raw.githubusercontent.com/gef1729/gef1729.github.io/refs/heads/main/README.md).
