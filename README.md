@@ -69,7 +69,7 @@ plot1 <- ggplot(wifi, aes(x=datetime, y=signal))+geom_line()+geom_smooth(color='
 **Software:** This visualization was created using `plotly`, an RStudio package.
 
 **Code:** 
-<details>
+<details markdown="1">
 <summary>Click here to see the R code</summary>
 
 ```r
